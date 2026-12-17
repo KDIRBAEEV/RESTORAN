@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Taste Restaurant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff4e6;
+    color: #18352b;
+}
+
+/* HEADER */
+header {
+    background: #12372a;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffd166;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+/* HERO */
+.hero {
+    min-height: 480px;
+    background:
+    linear-gradient(120deg, #12372add, #26734daa),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400')
+    center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    background: linear-gradient(45deg,#ffb703,#ffd166);
+    color: #12372a;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.06);
+    background: white;
+}
+
+/* MENU */
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #12372a;
+    margin-bottom: 40px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.food {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    border: 2px solid #f2d6a0;
+    box-shadow: 0 8px 20px #12372a15;
+    transition: 0.3s;
+}
+
+.food:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px #12372a30;
+}
+
+.food img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food h3 {
+    margin: 18px 0 10px;
+    font-size: 22px;
+}
+
+.food p {
+    color: #df9d19;
+    font-weight: bold;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* CART */
+.cart {
+    margin-top: 50px;
+    background: linear-gradient(135deg,#12372a,#26734d);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 16px;
+    border: 2px solid #ffd166;
+}
+
+.cart h3 {
+    color: #ffd166;
+    margin-bottom: 18px;
+}
+
+.cart p {
+    margin: 10px;
+}
+
+/* ABOUT */
+.about {
+    background: #dcebdc;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 18px;
+}
+
+/* FOOTER */
+footer {
+    background: #0b261d;
+    color: #ffd166;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍽 GOLDEN TASTE</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div>
+        <h1>Golden Taste Restaurant</h1>
+        <p>Delicious food, unforgettable moments!</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+</div>
+
+<section id="menu">
+    <h2 class="section-title">Our Special Menu 🍔</h2>
+
+    <div class="menu">
+
+        <div class="food">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500">
+            <h3>Classic Burger</h3>
+            <p>45 000 so'm</p>
+            <button class="btn" onclick="addCart('Classic Burger',45000)">Add to Cart</button>
+        </div><div class="food">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500">
+            <h3>Italian Pizza</h3>
+            <p>75 000 so'm</p>
+            <button class="btn" onclick="addCart('Italian Pizza',75000)">Add to Cart</button>
+        </div>
+
+        <div class="food">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500">
+            <h3>Fresh Salad</h3>
+            <p>30 000 so'm</p>
+            <button class="btn" onclick="addCart('Fresh Salad',30000)">Add to Cart</button>
+        </div>
+
+        <div class="food">
+            <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=500">
+            <h3>Special Pasta</h3>
+            <p>55 000 so'm</p>
+            <button class="btn" onclick="addCart('Special Pasta',55000)">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <div class="cart">
+        <h3>🛒 Your Shopping Cart</h3>
+
+        <div id="cartItems">Your cart is empty</div>
+
+        <h3 id="total">Total: 0 so'm</h3>
+
+        <button class="btn" onclick="order()">Order Now</button>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About Us</h2>
+
+    <p>
+        Golden Taste is a place where delicious food,
+        excellent service and unforgettable moments come together.
+        We always serve our customers with love!
+    </p>
+</section>
+
+<footer>
+    <h2>🍽 GOLDEN TASTE</h2>
+    <p>📍 Uzbekistan</p>
+    <p>📞 +998 90 123 45 67</p>
+    <p>© 2026 Golden Taste. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addCart(name, price) {
+
+    cart.push({name, price});
+    total += price;
+
+    updateCart();
+}
+
+function updateCart() {
+
+    let items = document.getElementById("cartItems");
+
+    items.innerHTML = "";
+
+    cart.forEach((item,index) => {
+
+        items.innerHTML += 
+        <p>${index+1}. ${item.name} -
+        ${item.price.toLocaleString()} so'm</p>
+        ;
+
+    });
+
+    document.getElementById("total").innerText =
+    "Total: " + total.toLocaleString() + " so'm";
+}
+
+function order() {
+
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you! Your order has been received! 🎉");
+
+    cart = [];
+    total = 0;
+
+    document.getElementById("cartItems").innerHTML =
+    "Your cart is empty";
+
+    document.getElementById("total").innerText =
+    "Total: 0 so'm";
+}
+</script>
+
+</body>
+</html>
